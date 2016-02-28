@@ -2,6 +2,8 @@
 
 ### インストール
 
+事前にEV3RT環境が必要です。EV3RTに関してはhttp://dev.toppers.jp/trac_user/ev3pf/wiki/WhatsEV3RTを参照し、サンプルプログラムを実行できる様にしておいてください。
+
 MCLMのレポジトリには以下のものが含まれています。
 
 1. mc3020
@@ -19,7 +21,49 @@ MCLMのレポジトリには以下のものが含まれています。
  
 - MCLMProjectの使い方
  
-1. workspaceを作成して、Welcome画面が出るので、左上のcloseで閉じます。
+1. 作業用workspaceを作成します。推奨する場所はcygwinディレクトリの直下（と、いうよりev3rt-beta5-2-releaseと同じ階層）です。ただし、ev3rtのworkspaceから相対パスで辿れればどこでもいいです。Welcome画面が出るので、左上のcloseで閉じます。
 2. Window->Open Perspective->Git Repository Exploringを選択
 3. 出てきたWindowからClone a Git repositoryを選択
+   repositoryにhttps://github.com/xtuml/modelsjp.gitを設定。
+　　ログイン名などをいれます。現状masterのみです。ローカルリポジトリもworkspaceと同じ階層になる様おいたほうがいいです（ここが実際の作業環境となるため）
+4. Git Repositoriesウィンドウにmodelsjpのファイルができるので、Working DirectoryからMCLM->MCLMProjectを選択
+　　右クリックでImport Projectsを選択し、プロジェクトのimport画面が出たらImport existing projectsにチェックを入れて
+　　MCLMProjectを選択し、Nextを選択。次の画面でMCLMProjectにチェックを入れてFinishすればインポートができます。
 
+　　リポジトリへのPushは登録者でないとできません（多分）
+
+- モデルから自動生成の仕方
+　
+  EclipseのWindowからOpen Perspectiveを選択し、C/C++を選びます。プロジェクトが表示されるので、右クリックしてbuild projectを選択します。Consoleが出てエラーが出ていなければ終了です。
+
+- EV3RTでのコンパイルの仕方
+　
+ 今のところ、EV3RTのコンパイルはBridgePointに統合されていません。EV3RTの標準のやり方で行います。ただし、workspace内にない場所のコードをコンパイルする様にMakefileを変更しています。
+
+　以下の様な作業環境だとすると
+
+    cygwin---ev3rt-beta5-2-release---hrp---workspace
+           |--MCLMWorkspace--MCLMProject
+           |--modelsjp (gitのローカルリポジトリ）
+
+hrp/workspaceディレクトリに移動して
+
+動的実行形式コンパイル
+
+`make mod="../../../modelsjp/MCLM/MCLMProject"`
+
+静的実行形式コンパイル
+
+`make app="../../../modelsjp/MCLM/MCLMProject"`
+
+
+### 注意事項
+
+プロジェクト名は変更しないほうが無難です。変更した場合、.projectなども合わせて変更する必要があります。
+（生成時にxtuml_buildで失敗します）
+
+
+
+
+
+　
