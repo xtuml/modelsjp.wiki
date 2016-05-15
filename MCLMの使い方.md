@@ -59,10 +59,13 @@ MCLMのレポジトリには以下のものが含まれています。
 **注意 EV3RT beta6-2そのままだとmakeが通りません。以下の点を修正してください**
 
 hrp2/sdk/workspace/Makefileを以下のようにします。
+
 変更前
+
 `ifeq (,$(wildcard $(mkfile_dir)/$(MKFILENAME)))`
 
 変更後
+
 `ifeq (,$(wildcard $(MKFILE_DIR)/$(MKFILENAME)))`
 
 hrp2/sdk/workspaceディレクトリに移動して
