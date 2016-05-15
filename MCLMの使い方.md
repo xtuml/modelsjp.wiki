@@ -7,7 +7,7 @@
 を参照し、サンプルプログラムを実行できる様にしておいてください。
 
 ## BridgePointのインストール
-BridgePointはhttps://xtuml.org/download/　からダウンロードできます。
+BridgePointは[こちら](https://xtuml.org/download)　からダウンロードできます。
 MCLMが対応している現バージョンはBridgePoint Community Edition v5.1です。これより最新版は動作確認ができていません。
 
 ##MCLMのインストール
