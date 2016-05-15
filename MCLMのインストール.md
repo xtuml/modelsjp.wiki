@@ -27,8 +27,13 @@ MCLMのレポジトリには以下のものが含まれています。
 - mc3020のインストールの仕方
 
 　(BridgePointインストールディレクトリ)\eclipse\plugins\org.xtuml.bp.mc.c.source_5.1.0
- の下にmc3020をpullしてください
- 
+ の下にmc3020をpullするか、コピーしてきてください。
+ また、そのままだとバイナリ版のモデルコンパイラが使われてしまうので、
+ (BridgePointインストールディレクトリ)\eclipse\plugins\org.xtuml.bp.mc.c.source_5.1.0\mc3020\bin内にある
+　mcmc
+　mcmc.exe
+ を削除するか、別のディレクトリに退避してください。
+
 - MCLMProjectの使い方
  
 1. 作業用workspaceを作成します。推奨する場所はcygwinディレクトリの直下（と、いうよりev3rt-beta6-2-releaseと同じ階層）です。ただし、ev3rtのworkspaceから相対パスで辿れればどこでもいいです。Welcome画面が出るので、左上のcloseで閉じます。
