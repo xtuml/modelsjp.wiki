@@ -1,9 +1,18 @@
-## MCLMの使い方
+# MCLMの使い方
+**2016.5.15 Update EV3RT release6-2用に変更しました。**
 
-### インストール
+## EV3RTのインストール
 
-事前にEV3RT環境が必要です。EV3RTに関してはhttp://dev.toppers.jp/trac_user/ev3pf/wiki/WhatsEV3RT
+事前にEV3RT release6-2環境が必要です。EV3RTに関してはhttp://dev.toppers.jp/trac_user/ev3pf/wiki/WhatsEV3RT
 を参照し、サンプルプログラムを実行できる様にしておいてください。
+
+## BridgePointのインストール
+BridgePointはhttps://xtuml.org/download/　からダウンロードできます。
+MCLMが対応している現バージョンはBridgePoint Community Edition v5.1です。これより最新版は動作確認ができていません。
+
+##MCLMのインストール
+
+本リポジトリからMCLMを取得してください。
 
 MCLMのレポジトリには以下のものが含まれています。
 
@@ -22,7 +31,7 @@ MCLMのレポジトリには以下のものが含まれています。
  
 - MCLMProjectの使い方
  
-1. 作業用workspaceを作成します。推奨する場所はcygwinディレクトリの直下（と、いうよりev3rt-beta5-2-releaseと同じ階層）です。ただし、ev3rtのworkspaceから相対パスで辿れればどこでもいいです。Welcome画面が出るので、左上のcloseで閉じます。
+1. 作業用workspaceを作成します。推奨する場所はcygwinディレクトリの直下（と、いうよりev3rt-beta6-2-releaseと同じ階層）です。ただし、ev3rtのworkspaceから相対パスで辿れればどこでもいいです。Welcome画面が出るので、左上のcloseで閉じます。
 2. Window->Open Perspective->Git Repository Exploringを選択
 3. 出てきたWindowからClone a Git repositoryを選択
    repositoryにhttps://github.com/xtuml/modelsjp.gitを設定。
@@ -43,19 +52,28 @@ MCLMのレポジトリには以下のものが含まれています。
 
 　以下の様な作業環境だとすると
 
-    cygwin---ev3rt-beta5-2-release---hrp---workspace
+    cygwin---ev3rt-beta6-2-release---hrp2-sdk-workspace
            |--MCLMWorkspace--MCLMProject
            |--modelsjp (gitのローカルリポジトリ）
 
-hrp/workspaceディレクトリに移動して
+**注意 EV3RT beta6-2そのままだとmakeが通りません。以下の点を修正してください**
+
+hrp2/sdk/workspace/Makefileを以下のようにします。
+変更前
+``ifeq (,$(wildcard $(mkfile_dir)/$(MKFILENAME)))
+
+変更後
+``ifeq (,$(wildcard $(MKFILE_DIR)/$(MKFILENAME)))
+
+hrp2/sdk/workspaceディレクトリに移動して
 
 動的実行形式コンパイル
 
-`make mod="../../../modelsjp/MCLM/MCLMProject"`
+`make app="../../../modelsjp/MCLM/MCLMProject"`
 
 静的実行形式コンパイル
 
-`make app="../../../modelsjp/MCLM/MCLMProject"`
+`make img="../../../modelsjp/MCLM/MCLMProject"`
 
 
 ### 注意事項
