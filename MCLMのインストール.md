@@ -30,8 +30,11 @@ MCLMのレポジトリには以下のものが含まれています。
  の下にmc3020をpullするか、コピーしてきてください。
  また、そのままだとバイナリ版のモデルコンパイラが使われてしまうので、
  (BridgePointインストールディレクトリ)\eclipse\plugins\org.xtuml.bp.mc.c.source_5.1.0\mc3020\bin内にある
+
 　mcmc
+
 　mcmc.exe
+
  を削除するか、別のディレクトリに退避してください。
 
 - MCLMProjectの使い方
